@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+clinic.db
+.idea/
+venv/
+.venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
