@@ -10,13 +10,20 @@ def get_availability():
     doctor_id = request.args.get('doctor_id')
     date = request.args.get('date')
 
-    if not doctor_id or not date:
-        return jsonify({'error': 'doctor_id and date are required'}), 400
+    query = 'SELECT * FROM availability'
+    args = []
+    filters = []
 
-    slots = query_db(
-        'SELECT * FROM availability WHERE doctor_id = ? AND date = ?',
-        (doctor_id, date)
-    )
+    if doctor_id:
+        filters.append('doctor_id = ?')
+        args.append(doctor_id)
+    if date:
+        filters.append('date = ?')
+        args.append(date)
+    if filters:
+        query += ' WHERE ' + ' AND '.join(filters)
+
+    slots = query_db(query, args)
     return jsonify(slots)
 
 

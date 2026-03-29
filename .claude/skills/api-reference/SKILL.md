@@ -91,9 +91,9 @@ Creates a new treatment.
 ### GET /availability
 Returns available slots for a doctor on a date.
 
-**Query params** (both required):
-- `doctor_id` (int)
-- `date` (YYYY-MM-DD)
+**Query params** (all optional):
+- `doctor_id` (int) — filter by doctor
+- `date` (YYYY-MM-DD) — filter by date
 
 **Response** `200`:
 ```json
@@ -103,8 +103,11 @@ Returns available slots for a doctor on a date.
 ]
 ```
 
-**Errors**:
-- `400` — `{"error": "doctor_id and date are required"}`
+**Examples**:
+- `GET /availability` — all slots for all doctors
+- `GET /availability?doctor_id=1` — all slots for doctor 1
+- `GET /availability?date=2026-04-01` — all slots on that date
+- `GET /availability?doctor_id=1&date=2026-04-01` — slots for doctor 1 on that date
 
 ### POST /availability
 Creates availability slots for a doctor. Silently skips duplicates.
