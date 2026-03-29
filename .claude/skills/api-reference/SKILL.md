@@ -17,8 +17,8 @@ Returns all doctors, optionally filtered by treatment.
 **Response** `200`:
 ```json
 [
-  {"id": 1, "name": "Dr. Smith"},
-  {"id": 2, "name": "Dr. Lee"}
+  {"id": 1, "name": "Dr. Smith", "treatment_ids": [1, 2, 4]},
+  {"id": 2, "name": "Dr. Lee", "treatment_ids": [3, 4, 5]}
 ]
 ```
 

@@ -13,15 +13,23 @@ def get_doctors():
             treatment_id = int(treatment_id)
         except ValueError:
             return jsonify({'error': 'treatment_id must be an integer'}), 400
-        doctors = query_db(
-            'SELECT d.* FROM doctors d '
-            'JOIN doctor_treatments dt ON d.id = dt.doctor_id '
-            'WHERE dt.treatment_id = ?',
-            (treatment_id,)
-        )
+
+    base_query = (
+        'SELECT d.id, d.name, GROUP_CONCAT(dt.treatment_id) as treatment_ids '
+        'FROM doctors d '
+        'LEFT JOIN doctor_treatments dt ON d.id = dt.doctor_id '
+    )
+
+    if treatment_id:
+        rows = query_db(base_query + 'WHERE dt.treatment_id = ? GROUP BY d.id', (treatment_id,))
     else:
-        doctors = query_db('SELECT * FROM doctors')
-    return jsonify(doctors)
+        rows = query_db(base_query + 'GROUP BY d.id')
+
+    for row in rows:
+        raw = row.get('treatment_ids')
+        row['treatment_ids'] = [int(x) for x in raw.split(',')] if raw else []
+
+    return jsonify(rows)
 
 
 @doctors_bp.route('/doctors', methods=['POST'])
