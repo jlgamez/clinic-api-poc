@@ -7,7 +7,20 @@ doctors_bp = Blueprint('doctors', __name__)
 
 @doctors_bp.route('/doctors', methods=['GET'])
 def get_doctors():
-    doctors = query_db('SELECT * FROM doctors')
+    treatment_id = request.args.get('treatment_id')
+    if treatment_id:
+        try:
+            treatment_id = int(treatment_id)
+        except ValueError:
+            return jsonify({'error': 'treatment_id must be an integer'}), 400
+        doctors = query_db(
+            'SELECT d.* FROM doctors d '
+            'JOIN doctor_treatments dt ON d.id = dt.doctor_id '
+            'WHERE dt.treatment_id = ?',
+            (treatment_id,)
+        )
+    else:
+        doctors = query_db('SELECT * FROM doctors')
     return jsonify(doctors)
 
 

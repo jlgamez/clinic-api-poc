@@ -9,7 +9,10 @@ user-invocable: true
 ## Doctors
 
 ### GET /doctors
-Returns all doctors.
+Returns all doctors, optionally filtered by treatment.
+
+**Query params** (optional):
+- `treatment_id` (int) — filter to doctors who offer this treatment
 
 **Response** `200`:
 ```json
@@ -18,6 +21,13 @@ Returns all doctors.
   {"id": 2, "name": "Dr. Lee"}
 ]
 ```
+
+**Errors**:
+- `400` — `{"error": "treatment_id must be an integer"}`
+
+**Examples**:
+- `GET /doctors` — all doctors
+- `GET /doctors?treatment_id=1` — doctors offering treatment id 1
 
 ### POST /doctors
 Creates a new doctor.
@@ -174,6 +184,11 @@ Cancels a booking and restores the availability slot.
 
 On first startup (when `doctors` table is empty):
 - **Doctors**: Dr. Smith (id=1), Dr. Lee (id=2)
-- **Treatments**: Botox (id=1, 30min, $200), Facial Peel (id=2, 45min, $150), Laser Treatment (id=3, 60min, $350)
-- **Specialties**: Smith → Botox + Facial Peel; Lee → Facial Peel + Laser Treatment
+- **Treatments**:
+  1. Botox Injection (30min, €250)
+  2. Dermal Fillers (45min, €350)
+  3. Laser Hair Removal (60min, €120)
+  4. Chemical Peel (45min, €150)
+  5. Microdermabrasion (30min, €90)
+- **Specialties**: Smith → 1, 2, 4; Lee → 3, 4, 5
 - **Availability**: Both doctors have slots at 09:00, 09:30, 10:00, 10:30, 11:00 on 2026-04-01
